@@ -1,4 +1,4 @@
-# 📅 Schema Vecka 5: HTML/CSS
+# HTML/CSS
 
 Uppgiften är att göra en sida, som vi kallar  Evently, enligt nedanstående. Utgå från bilder, text och kod-stycken som finns i repot.
 
@@ -54,47 +54,12 @@ Bilderna för designen ligger under Design-mappen och innehåller bilder för de
 
 ---
 
-## 📅 Måndag: Intro
+## License & Attribution
 
-Introduktion till veckans uppgift
+**Code:** My original contributions are licensed under the MIT License.
 
----
+**Design & Educational Materials:** This project is based on an educational exercise by Lexicon. Designs, instructions, starter code, and assets owned by Lexicon are © Lexicon. All rights reserved. These materials are not covered by my chosen license.
 
-## 📅 Tisdag
+**Third-Party Materials:** Third-party resources remain subject to their respective licenses and attribution requirements.
 
-_(Inget block planerat)_
-
----
-
-## 📅 Onsdag
-
-_(Inget block planerat)_
-
----
-
-## 📅 Torsdag
-
-_(Inget block planerat)_
-
----
-
-## 📅 Fredag: Inlämning och redovisning
-
-## Tider
-* 13.05 Kort gemensamt uppstartsmöte
-* 13.15 Möte i grupperna
-* 14.30 Återsamling i helklass
-
-## I grupp
-Visa och berätta lite om:
-* En del av din kod där du fått till en responsiv lösning du är nöjd med.
-* Hur har du strukturerat din html/css för att få tydlighet, läsbarhet och återanvändbar kod.
-* Hur har du tänkt på tillgänglighet?
-* Någon del du är extra nöjd med hur du fått till.
-
-## I helklass
-Berätta i korthet:
-* Vad er grupp tyckte var svårast att få till bra?
-* Något ni lärde er av den här övningen.
-
----
+See [COPYRIGHT.md](COPYRIGHT.md) for details.
