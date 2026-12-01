@@ -212,71 +212,76 @@
     <!-- The browser displays <footer> as a block by default.
     With width: auto or (logical) inline-size: auto, it fills the available width of <body>. -->
     <footer>
-        <!-- A div wrapper inside the footer is necessary for layout purposes. 
+        <!-- A div wrapper inside the footer is necessary for layout purposes.
          The footer bgcolor will span the full width, but the content inside will be constrained. -->
         <div class="footer-container">
-            <!-- logo icon -->
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true">
-                <path
-                    d="M12 2c-.4 2.3-1.8 3.7-4.1 4.1C10.2 6.5 11.6 7.9 12 10.2c.4-2.3 1.8-3.7 4.1-4.1-2.3-.4-3.7-1.8-4.1-4.1zM6 10c-.3 1.7-1.3 2.7-3 3 1.7.3 2.7 1.3 3 3 .3-1.7 1.3-2.7 3-3-1.7-.3-2.7-1.3-3-3zm12 2c-.3 1.7-1.3 2.7-3 3 1.7.3 2.7 1.3 3 3 .3-1.7 1.3-2.7 3-3-1.7-.3-2.7-1.3-3-3z" />
-            </svg>
 
-            Evently
+            <section class="footer-brand">
+                <div class="footer-logo">
+                    <!-- logo icon -->
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path
+                            d="M12 2c-.4 2.3-1.8 3.7-4.1 4.1C10.2 6.5 11.6 7.9 12 10.2c.4-2.3 1.8-3.7 4.1-4.1-2.3-.4-3.7-1.8-4.1-4.1zM6 10c-.3 1.7-1.3 2.7-3 3 1.7.3 2.7 1.3 3 3 .3-1.7 1.3-2.7 3-3-1.7-.3-2.7-1.3-3-3zm12 2c-.3 1.7-1.3 2.7-3 3 1.7.3 2.7 1.3 3 3 .3-1.7 1.3-2.7 3-3-1.7-.3-2.7-1.3-3-3z" />
+                    </svg>
+                    <h2>Evently</h2>
+                </div>
 
-            <p>Evently samlar lokala evenemang så att du enkelt kan upptäcka, planera och dela upplevelser som berikar
-                din
-                vardag.</p>
+                <p>Evently samlar lokala evenemang så att du enkelt kan upptäcka, planera och
+                    dela upplevelser som berikar din vardag.</p>
 
+                <div class="footer-socials">
+                    <!-- instagram icon - Source: Feather Icons-->
+                    <a href="#"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg><span class="visually-hidden">Instagram</span></a>
 
-            <h2>Utforska</h2>
-            <ul>
-                <li><a href="#">Alla evenemang</a></li>
-                <li><a href="#">Kategorier</a></li>
-                <li><a href="#">Helgens tips</a></li>
-                <li><a href="#">Populära</a></li>
-            </ul>
+                    <!-- facebook icon - Source: Feather Icons -->
+                    <a href="#"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg><span class="visually-hidden">Facebook</span></a>
 
-            <h2>Om Evently</h2>
-            <ul>
-                <li><a href="#">Om oss</a></li>
-                <li><a href="#">För arrangörer</a></li>
-                <li><a href="#">Vanliga frågor</a></li>
-                <li><a href="#">Nyheter</a></li>
-            </ul>
-            <address>
+                    <!-- x icon - Source: Simple Icons -->
+
+                    <a href="#">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+
+                        <span class="visually-hidden">X</span></a>
+                </div>
+            </section>
+            <section class="footer-column">
+                <h2>Utforska</h2>
+                <ul>
+                    <li><a href="#">Alla evenemang</a></li>
+                    <li><a href="#">Kategorier</a></li>
+                    <li><a href="#">Helgens tips</a></li>
+                    <li><a href="#">Populära</a></li>
+                </ul>
+            </section>
+            <section class="footer-column">
+                <h2>Om Evently</h2>
+                <ul>
+                    <li><a href="#">Om oss</a></li>
+                    <li><a href="#">För arrangörer</a></li>
+                    <li><a href="#">Vanliga frågor</a></li>
+                    <li><a href="#">Nyheter</a></li>
+                </ul>
+            </section>
+            <section class="footer-column footer-contact">
                 <h2>Kontakt</h2>
-                <p>
-                    info@evently.se<br>
-                    031-123 45 67<br>
-                    Stora Badhusgatan 18<br>
-                    411 21 Göteborg
-                </p>
-            </address>
-            <!-- instagram icon - Source: Feather Icons-->
-            <a href="#"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg><span class="visually-hidden">Instagram</span></a>
-
-
-            <!-- facebook icon - Source: Feather Icons -->
-            <a href="#"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                </svg><span class="visually-hidden">Facebook</span></a>
-
-            <!-- x icon - Source: Simple Icons -->
-
-            <a href="#">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-
-                <span class="visually-hidden">X</span></a>
+                <address>
+                    <p>info@evently.se</p>
+                    <p>031-123 45 67</p>
+                    <p>Stora Badhusgatan 18<br>411 21 Göteborg</p>
+                </address>
+            </section>
 
         </div>
     </footer>

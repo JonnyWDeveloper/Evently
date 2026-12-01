@@ -127,7 +127,7 @@ p {
     align-items: center;
 }
 
-.site-nav > ul {
+.site-nav>ul {
     display: flex;
     gap: 2rem;
 }
@@ -136,19 +136,59 @@ footer {
     background-color: var(--navy-950);
     color: var(--white);
     /* Use the remaining space above the footer to push it to the bottom
-       when the page content is shorter than the viewport. */
+       when the page content is shorter than the viewport. Makes the footer stick to the bottom. */
     margin-block-start: auto;
+    container-type: inline-size;
+}
+
+.footer-column {
+    & h2 {
+        margin-block-end: 0.5rem;
+    }
+
+    & ul,
+    & address {
+        display: grid;
+        gap: 0.5rem;
+    }
 }
 
 .footer-container {
     inline-size: min(100%, 75rem);
     margin-inline: auto;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
     gap: 1.5rem;
+    padding-block: 4rem;
 }
 
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
 
+.footer-socials {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-socials a {
+    display: grid;
+    /* shorthand for align-items and justify-items. Centers the content both vertically and horizontally. */
+    place-items: center;
+    /* To calculate the size of the icon circle: 
+    1. Icon: svg width="20" height="20" in the HTML.
+    2. For width: add 20 + space 8 + space 8 + border 1 + 1    = 38px (2.375rem). Note: space is 0.5rem and border is 0,0625rem.
+    3.If 1rem is 16px then you divide 38px by 16 to get 2.375rem . For height you get the same measurement. */
+    inline-size: 2.375rem;
+    block-size: 2.375rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    margin-block-start: 1rem;
+    margin-block-end: 1rem;
+
+}
 
 /* Kevin Powell's content-grid layout pattern */
 /*
