@@ -114,6 +114,16 @@ p {
     background: var(--purple-400);
 }
 
+.site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-nav > ul {
+    display: flex;
+    gap: 2rem;
+}
 
 /* Kevin Powell's content-grid layout pattern */
 /*
