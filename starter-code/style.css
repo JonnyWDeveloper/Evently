@@ -10,6 +10,7 @@
     --purple-600: oklch(51.52% 0.2801 282.26);
     --purple-800: oklch(33.8% 0.24 285);
     --indigo-100: oklch(94.5% 0.015 264);
+    --navy-950: #0e111f;
 
     /* Neutral Colors */
     --gray-50: oklch(98.53% 0.0076 250.77);
@@ -20,6 +21,7 @@
     --gray-900: oklch(18.23% 0.0298 274.65);
     --gray-950: oklch(18.23% 0.0298 274.65);
     --white: oklch(100% 0 0);
+
 
     /* Utility Colors */
     --mint-50: oklch(97.5% 0.015 165);
@@ -76,6 +78,11 @@ html {
 body {
     font-family: var(--font-inter);
     color: var(--gray-900);
+    /* Keep the body at least as tall as the viewport and stack its direct children
+   vertically so the footer's auto top margin can push it to the bottom. */
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
 }
 
 h1,
@@ -124,6 +131,24 @@ p {
     display: flex;
     gap: 2rem;
 }
+
+footer {
+    background-color: var(--navy-950);
+    color: var(--white);
+    /* Use the remaining space above the footer to push it to the bottom
+       when the page content is shorter than the viewport. */
+    margin-block-start: auto;
+}
+
+.footer-container {
+    inline-size: min(100%, 75rem);
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+
 
 /* Kevin Powell's content-grid layout pattern */
 /*
