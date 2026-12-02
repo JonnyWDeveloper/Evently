@@ -2,6 +2,14 @@
     /* Fonts */
     --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
     --font-poppins: 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-size-xs: 0.8125rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.5rem;
+    --font-weight-medium: 550;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
 
     /* Brand Colors */
     --purple-100: oklch(95.6% 0.028 282);
@@ -44,6 +52,8 @@
     --spacing-8: 2rem;
     --spacing-12: 3rem;
     --spacing-16: 4rem;
+    --spacing-300: 75rem;
+    --visible-viewport-height: 100dvh;
 
 
 }
@@ -89,7 +99,7 @@ body {
     color: var(--gray-900);
     /* Keep the body at least as tall as the viewport and stack its direct children
    vertically so the footer's auto top margin can push it to the bottom. */
-    min-block-size: 100dvh;
+    min-block-size: var(--visible-viewport-height);
     display: flex;
     flex-direction: column;
 }
@@ -147,15 +157,15 @@ footer {
     justify-content: space-between;
     align-items: center;
     margin-inline: auto;
-    inline-size: min(100% - var(--spacing-12), 75rem);
+    inline-size: min(100% - var(--spacing-12), var(--spacing-300));
     margin-block-start: var(--spacing-4);
 
     .site-logo {
         display: flex;
         align-items: center;
         gap: var(--spacing-2);
-        font-size: 1.5rem;
-        font-weight: 700;
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
         letter-spacing: -0.04em;
         color: var(--navy-950);
     }
@@ -191,7 +201,7 @@ footer {
     border-radius: var(--spacing);
     background-color: var(--purple-600);
     color: var(--white);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     line-height: 1.375;
     text-align: center;
 }
@@ -206,6 +216,93 @@ footer {
     grid-template-columns: repeat(auto-fit, minmax(var(--column-min), 1fr));
     gap: var(--spacing-8) var(--spacing-16);
     /* row-gap column-gap */
+    align-items: start;
+    margin-block-end: var(--spacing-12);
+}
+
+.hero-copy {
+    &>h1 {
+        margin-block: var(--spacing-6);
+        font-size: clamp(2rem, 6vw, 4.5rem);
+        font-weight: var(--font-weight-bold);
+        line-height: 1;
+    }
+
+    &>p:not(.eyebrow) {
+        color: var(--gray-600);
+        font-size: var(--font-size-lg);
+        line-height: 1.25;
+    }
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+    margin-block-start: var(--spacing-6);
+
+    &>a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-block-size: 2.375rem;
+        padding-inline: calc(var(--spacing-6) + var(--spacing));
+        border: 1px solid var(--purple-600);
+        border-radius: var(--spacing);
+        text-align: center;
+    }
+
+    &>.explore-link {
+        background-color: var(--purple-600);
+        color: var(--white);
+        font-weight: var(--font-weight-medium);
+    }
+
+    &>.weekend-tips-link {
+        color: var(--purple-600);
+        font-weight: var(--font-weight-medium);
+    }
+}
+
+.eyebrow {
+    inline-size: fit-content;
+    padding: var(--spacing) calc(var(--spacing) * 3);
+    border-radius: 0.125rem;
+    background-color: var(--purple-200);
+    color: var(--purple-800);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.hero-images {
+    display: grid;
+    /* Create two columns that share the width after the gap in a 3:2 ratio.
+   A zero minimum lets both columns shrink as needed. */
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    /* Create two rows that share the height equally after the gap.
+   A zero minimum lets both rows shrink as needed. */
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-2);
+    inline-size: 100%;
+    /* The three photos together measure about 564 × 450 px,
+   which is close to a 5:4 aspect ratio. */
+    aspect-ratio: 5 / 4;
+
+}
+
+.hero-images>img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    border-radius: var(--spacing-2);
+}
+
+/* Let the concert photo span both rows. */
+.hero-images>img:first-child {
+    grid-row: span 2;
 }
 
 .footer-column {
@@ -281,7 +378,7 @@ footer {
 }
 
 .footer-logo {
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -292,8 +389,8 @@ footer {
 }
 
 .footer-logo svg {
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
+    inline-size: var(--spacing-6);
+    block-size: var(--spacing-6);
 }
 
 .footer-socials {
