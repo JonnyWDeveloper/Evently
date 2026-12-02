@@ -37,6 +37,14 @@
 
     /* Spacing */
     --spacing: 0.25rem;
+    /* Base spacing unit 4px */
+    --spacing-2: 0.5rem;
+    --spacing-4: 1rem;
+    --spacing-6: 1.5rem;
+    --spacing-8: 2rem;
+    --spacing-12: 3rem;
+    --spacing-16: 4rem;
+
 }
 
 
@@ -100,7 +108,14 @@ p {
     text-wrap: pretty;
 }
 
-
+footer {
+    background-color: var(--navy-950);
+    color: var(--white);
+    /* Use the remaining space above the footer to push it to the bottom
+       when the page content is shorter than the viewport. Makes the footer stick to the bottom. */
+    margin-block-start: auto;
+    container-type: inline-size;
+}
 
 /* Custom premium scrollbar */
 ::-webkit-scrollbar {
@@ -121,25 +136,33 @@ p {
     background: var(--purple-400);
 }
 
+.site-header {
+    margin-block-end: var(--spacing-12);
+}
+
 .site-nav {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    margin-inline: auto;
+    inline-size: min(100% - var(--spacing-12), 75rem);
+    margin-block-start: var(--spacing-4);
+
+    .site-logo {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-2);
+    }
 }
 
 .site-nav>ul {
     display: flex;
-    gap: 2rem;
+    flex-wrap: wrap;
+    gap: var(--spacing-8);
 }
 
-footer {
-    background-color: var(--navy-950);
-    color: var(--white);
-    /* Use the remaining space above the footer to push it to the bottom
-       when the page content is shorter than the viewport. Makes the footer stick to the bottom. */
-    margin-block-start: auto;
-    container-type: inline-size;
-}
+
 
 .footer-column {
     & h2 {
@@ -208,8 +231,8 @@ footer {
  */
     grid-template-columns: repeat(auto-fit,
             minmax(min(max(7rem, 17%), calc((100% - 1.5rem) / 2)), 1fr));
-    gap: 1.5rem;
-    padding-block: 4rem;
+    gap: var(--spacing-6);
+    padding-block: var(--spacing-16);
     overflow-wrap: anywhere;
 }
 
