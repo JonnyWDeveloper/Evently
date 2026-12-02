@@ -148,7 +148,7 @@ footer {
 }
 
 .site-header {
-    margin-block-end: var(--spacing-12);
+    margin-block-end: var(--spacing-16);
 }
 
 .site-nav {
