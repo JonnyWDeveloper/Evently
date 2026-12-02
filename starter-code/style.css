@@ -143,33 +143,96 @@ footer {
 
 .footer-column {
     & h2 {
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        color: var(--gray-300);
         margin-block-end: 0.5rem;
     }
 
     & ul,
     & address {
         display: grid;
-        gap: 0.5rem;
+        color: var(--gray-400);
+        font-size: 0.875rem;
+        line-height: 1.25;
+    }
+
+    & ul {
+        row-gap: 0.625rem;
+    }
+
+    & address {
+        row-gap: 0.5rem;
     }
 }
 
+.footer-brand {
+
+    grid-column: span 2;
+}
+
+.footer-brand>p {
+    font-size: 0.875rem;
+    color: var(--gray-300);
+    max-inline-size: 18rem;
+    margin-block-start: 1rem;
+}
+
+
 .footer-container {
-    inline-size: min(100%, 75rem);
+    /*
+ * Decides the inline size of the container based on available space and maximum width.
+ * min() chooses the smaller of two values.
+ * The first value, calc(100% - 3rem), takes the parent's available
+ * width and subtracts 3rem.
+ * The second value, 75rem, sets the maximum width
+ * (1200px if 1rem is 16px).
+ * inline-size applies the chosen value as the width in horizontal
+ * writing mode.
+ * margin-inline: auto centers the container, leaving at least
+ * 1.5rem on each side.
+ */
+    inline-size: min(calc(100% - 3rem), 75rem);
     margin-inline: auto;
     display: grid;
-    grid-template-columns: 2fr repeat(3, 1fr);
+    /*
+ * repeat(auto-fit, ...) creates as many columns as fit and collapses
+ * unused columns.
+ * minmax(..., 1fr) sets a minimum width and lets the columns share
+ * the remaining space equally.
+ * max(7rem, 17%) uses the larger of 7rem and 17% of the grid width
+ * as the starting minimum.
+ * min(...) caps that minimum at half the space left after subtracting
+ * the 1.5rem gap, so two columns can still fit on narrow screens.
+ */
+    grid-template-columns: repeat(auto-fit,
+            minmax(min(max(7rem, 17%), calc((100% - 1.5rem) / 2)), 1fr));
     gap: 1.5rem;
     padding-block: 4rem;
+    overflow-wrap: anywhere;
 }
 
 .footer-logo {
+    font-weight: 700;
     display: flex;
     align-items: center;
     gap: 0.5rem;
+
+    & h2 {
+        font-size: 1.25rem;
+    }
+}
+
+.footer-logo svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
 }
 
 .footer-socials {
+    color: var(--gray-300);
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
 }
 
@@ -204,8 +267,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     --breakout-size: calc((var(--breakout-max-width) - var(--content-max-width)) / 2);
 
     display: grid;
-    grid-template-columns:
-        [full-width-start] minmax(var(--padding-inline), 1fr) [breakout-start] minmax(0, var(--breakout-size)) [content-start] minmax(min(100% - (var(--padding-inline) * 2), var(--content-max-width)), 1fr) [content-end] minmax(0, var(--breakout-size)) [breakout-end] minmax(var(--padding-inline), 1fr) [full-width-end];
+    grid-template-columns: [full-width-start] minmax(var(--padding-inline), 1fr) [breakout-start] minmax(0, var(--breakout-size)) [content-start] minmax(min(100% - (var(--padding-inline) * 2), var(--content-max-width)), 1fr) [content-end] minmax(0, var(--breakout-size)) [breakout-end] minmax(var(--padding-inline), 1fr) [full-width-end];
 }
 
 .content-grid> :not(.breakout, .full-width),
