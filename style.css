@@ -45,6 +45,7 @@
     --spacing-12: 3rem;
     --spacing-16: 4rem;
 
+
 }
 
 
@@ -193,6 +194,18 @@ footer {
     font-weight: 600;
     line-height: 1.375;
     text-align: center;
+}
+
+.hero {
+    --column-min: min(100%, 28rem);
+    /* local variable for minimum column width */
+    display: grid;
+    /* Fit as many columns as the available width allows, counting the gaps.
+   Collapse empty columns and let the occupied columns share the space equally.
+   The text and gallery sit side by side when they fit and stack when space is limited. */
+    grid-template-columns: repeat(auto-fit, minmax(var(--column-min), 1fr));
+    gap: var(--spacing-8) var(--spacing-16);
+    /* row-gap column-gap */
 }
 
 .footer-column {
