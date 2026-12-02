@@ -153,16 +153,47 @@ footer {
         display: flex;
         align-items: center;
         gap: var(--spacing-2);
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        color: var(--navy-950);
     }
 }
 
 .site-nav>ul {
+    font-weight: 550;
+    color: var(--gray-600);
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-8);
+
+    & a[aria-current="page"] {
+        color: var(--purple-600);
+    }
 }
 
+.site-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+}
 
+.search-link {
+    color: var(--purple-600);
+    display: flex;
+    align-items: center;
+}
+
+.signup-link {
+    min-inline-size: 9.5rem;
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--spacing);
+    background-color: var(--purple-600);
+    color: var(--white);
+    font-weight: 600;
+    line-height: 1.375;
+    text-align: center;
+}
 
 .footer-column {
     & h2 {
