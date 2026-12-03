@@ -543,6 +543,42 @@ footer {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: 1.5rem;
+    gap: var(--spacing-24);
+    justify-items: center;
+}
+
+.benefit {
+    display: grid;
+    grid-template-columns: var(--spacing-64) minmax(0, 1fr);
+    grid-template-areas:
+        "icon title"
+        "icon description";
+    gap: var(--spacing-4) var(--spacing-32);
+    align-content: center;
+    justify-self: center;
+    inline-size: min(100%, 19rem);
+
+    &>svg {
+        grid-area: icon;
+        align-self: center;
+        inline-size: var(--spacing-64);
+        block-size: var(--spacing-64);
+        padding: var(--spacing-16);
+        background-color: var(--mint-200);
+        border-radius: 50%;
+    }
+
+    &>h3 {
+        grid-area: title;
+        font-size: var(--font-size-18);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &>p {
+        grid-area: description;
+        font-size: var(--font-size-14);
+        color: var(--gray-600);
+    }
 }
 
 .footer-column {
