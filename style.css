@@ -391,6 +391,41 @@ footer {
     }
 }
 
+.popular-events {
+    display: grid;
+
+    /*
+     * The desktop design shows three cards in a section about 1200px wide.
+     * Subtract two 16px gaps and divide by three to get about 389px per card.
+     *
+     * At a 16px root font size, the 20rem minimum is 320px.
+     * Three columns need 992px (3 × 320px + 2 × 16px).
+     * Two columns need 656px (2 × 320px + 16px).
+     *
+     * auto-fill creates as many columns as fit, and 1fr distributes
+     * the remaining space evenly. Below 656px, the grid uses one column.
+     * min() lets that column shrink below 20rem on narrower screens.
+     */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--spacing-16);
+    padding-block: var(--spacing-32);
+
+    >.popular-events-header {
+        /* The header comes first in the HTML, so Grid places it on the first row.
+ * Spanning all columns makes the cards start on the next row. */
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--spacing-8) var(--spacing-16);
+
+        h2 {
+            flex: 1 1 10rem;
+        }
+    }
+}
+
 .footer-column {
     & h2 {
         font-size: 0.875rem;
