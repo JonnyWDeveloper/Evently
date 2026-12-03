@@ -533,6 +533,61 @@ footer {
     }
 }
 
+.benefits {
+    /* main.content-grid defines the page columns. This section spans the
+       full width and inherits those columns. align-content: center centers
+       div.benefits-grid vertically. Its gap spaces the article.benefit elements. */
+    min-block-size: 205px;
+    align-content: center;
+    padding-block: var(--spacing-64);
+    background-color: var(--mint-50);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--spacing-64) var(--spacing-24);
+    justify-items: center;
+
+    &>.benefit {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: var(--spacing-32);
+        inline-size: min(100%, 19rem);
+
+        &>svg {
+            /* Keep the icon 4rem wide, even when the text wraps below it. */
+            flex: 0 0 var(--spacing-64);
+            inline-size: var(--spacing-64);
+            block-size: var(--spacing-64);
+            padding: var(--spacing-16);
+            background-color: var(--mint-200);
+            border-radius: 50%;
+        }
+    }
+}
+
+.benefit-copy {
+    /* Give the text more room on narrow screens so it wraps below the icon. */
+    flex: 1 1 clamp(12rem, calc(70rem - 100vw), 100%);
+    min-inline-size: 0;
+    display: grid;
+    gap: var(--spacing-8);
+    text-align: center;
+
+    &>h3 {
+        font-size: var(--font-size-18);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &>p {
+        font-size: var(--font-size-14);
+        color: var(--gray-600);
+    }
+}
+
 
 .footer-column {
     & h2 {
