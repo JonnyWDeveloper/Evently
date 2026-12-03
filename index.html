@@ -78,26 +78,37 @@
             </div>
         </section>
 
-        <section class="search-event">
+        <section class="search-event full-width">
             <h2>Hitta rätt evenemang</h2>
+
             <form method="get">
-                <label for="search">Sökord</label>
-                <input type="text" id="search" placeholder="Sök på t.ex. konsert, yoga...">
-                <label for="category">Kategori</label>
-                <select id="category">
-                    <option>Alla kategorier</option>
-                    <option>Konsert</option>
-                    <option>Marknad</option>
-                    <option>Workshop</option>
-                    <option>Familj</option>
-                    <option>Sport</option>
-                </select>
-                <label for="date">Datum</label>
-                <input type="date" id="date" name="date">
-                <button type="submit">Sök evenemang</button>
+                <div class="search-field">
+                    <label for="search">Sökord</label>
+                    <input type="text" id="search" name="search" placeholder="Sök på t.ex. konsert, yoga...">
+                </div>
+
+                <div class="search-field">
+                    <label for="category">Kategori</label>
+                    <select id="category" name="category">
+                        <option>Alla kategorier</option>
+                        <option>Konsert</option>
+                        <option>Marknad</option>
+                        <option>Workshop</option>
+                        <option>Familj</option>
+                        <option>Sport</option>
+                    </select>
+                </div>
+
+                <div class="search-actions">
+                    <div class="search-field">
+                        <label for="date">Datum</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+
+                    <button type="submit">Sök evenemang</button>
+                </div>
             </form>
         </section>
-
 
 
         <a href="#">Se alla evenemang</a>
