@@ -2,12 +2,14 @@
     /* Fonts */
     --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
     --font-poppins: 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-size-12: 0.75rem;
     --font-size-13: 0.8125rem;
     --font-size-14: 0.875rem;
     --font-size-16: 1rem;
     --font-size-18: 1.125rem;
     --font-size-22: 1.375rem;
     --font-size-24: 1.5rem;
+    --font-size-30: 1.875rem;
     --font-weight-medium: 550;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
@@ -48,6 +50,7 @@
     /* Suffixes give the pixel value at a 16px root font size. */
     --spacing-4: 0.25rem;
     --spacing-8: 0.5rem;
+    --spacing-12: 0.75rem;
     --spacing-16: 1rem;
     --spacing-24: 1.5rem;
     --spacing-32: 2rem;
@@ -412,24 +415,40 @@ footer {
     padding-block: var(--spacing-32);
 
     >.popular-events-header {
-        /* The header comes first in the HTML, so Grid places it on the first row.
- * Spanning all columns makes the cards start on the next row. */
+        /*
+     * The header comes first in the HTML, so Grid places it on the first row.
+     * Spanning all columns makes the cards start on the next row.
+     */
         grid-column: 1 / -1;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
-        align-items: baseline;
+        align-items: last baseline;
         gap: var(--spacing-8) var(--spacing-16);
+        margin-block-end: var(--spacing-4);
 
-        h2 {
-            flex: 1 1 10rem;
+        >h2 {
+            /* Use the width of the longest unbreakable word as the heading's starting width. */
+            flex: 1 1 min-content;
+            font-size: var(--font-size-30);
+            font-weight: var(--font-weight-bold);
+        }
+
+        >a {
+            color: var(--purple-600);
+            font-size: var(--font-size-14);
+            font-weight: var(--font-weight-medium);
+
+            &:is(:hover, :focus-visible) {
+                text-decoration: underline;
+            }
         }
     }
 }
 
 .event-card-body {
     display: grid;
-    gap: var(--spacing-8);
+    gap: var(--spacing-12);
     padding: var(--spacing-16);
 
     /* Set a minimum height for the body area below the image. */
@@ -445,12 +464,55 @@ footer {
         align-items: center;
         gap: var(--spacing-8);
 
-        time {
+        >.event-category {
+            padding: var(--spacing-4) var(--spacing-8);
+            background-color: var(--purple-200);
+            color: var(--purple-800);
+            font-size: var(--font-size-12);
+            border-radius: 0.125rem;
+            font-weight: var(--font-weight-semibold);
+            line-height: 1.25;
+            text-transform: uppercase;
+
+            &.event-category-market {
+                background-color: var(--emerald-100);
+                color: var(--emerald-800);
+            }
+
+            &.event-category-workshop {
+                background-color: var(--orange-100);
+                color: var(--orange-800);
+            }
+
+            &.event-category-family {
+                background-color: var(--pink-100);
+                color: var(--pink-800);
+            }
+
+            &.event-category-sport {
+                background-color: var(--blue-100);
+                color: var(--blue-800);
+            }
+        }
+
+        >time {
             font-size: var(--font-size-14);
             color: var(--gray-600);
         }
     }
+
+    >h3 {
+        font-family: var(--font-inter);
+        font-size: var(--font-size-18);
+        font-weight: var(--font-weight-bold);
+    }
+
+    >p {
+        font-size: var(--font-size-14);
+        color: var(--gray-600);
+    }
 }
+
 
 .footer-column {
     & h2 {
