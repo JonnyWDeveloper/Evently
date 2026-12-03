@@ -533,6 +533,17 @@ footer {
     }
 }
 
+.benefits {
+    /* .content-grid > .full-width already sets up the section grid.
+       .benefits-grid controls the spacing between benefit items. */
+    background-color: var(--mint-50);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem;
+}
 
 .footer-column {
     & h2 {
