@@ -2,6 +2,7 @@
     /* Fonts */
     --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
     --font-poppins: 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-size-12: 0.75rem;
     --font-size-13: 0.8125rem;
     --font-size-14: 0.875rem;
     --font-size-16: 1rem;
@@ -426,6 +427,7 @@ footer {
         margin-block-end: var(--spacing-4);
 
         >h2 {
+            /* Use the width of the longest unbreakable word as the heading's starting width. */
             flex: 1 1 min-content;
             font-size: var(--font-size-30);
             font-weight: var(--font-weight-bold);
@@ -461,12 +463,35 @@ footer {
         align-items: center;
         gap: var(--spacing-8);
 
-        time {
+        >.event-category {
+            padding: var(--spacing-4) var(--spacing-8);
+            background-color: var(--purple-200);
+            color: var(--purple-800);
+            font-size: var(--font-size-12);
+            border-radius: 0.125rem;
+            font-weight: var(--font-weight-semibold);
+            line-height: 1.25;
+            text-transform: uppercase;
+        }
+
+        >time {
             font-size: var(--font-size-14);
             color: var(--gray-600);
         }
     }
+
+    >h3 {
+        font-family: var(--font-inter);
+        font-size: var(--font-size-18);
+        font-weight: var(--font-weight-bold);
+    }
+
+    >p {
+        font-size: var(--font-size-14);
+        color: var(--gray-600);
+    }
 }
+
 
 .footer-column {
     & h2 {
