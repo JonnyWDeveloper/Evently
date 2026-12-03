@@ -50,6 +50,7 @@
     /* Suffixes give the pixel value at a 16px root font size. */
     --spacing-4: 0.25rem;
     --spacing-8: 0.5rem;
+    --spacing-12: 0.75rem;
     --spacing-16: 1rem;
     --spacing-24: 1.5rem;
     --spacing-32: 2rem;
@@ -447,7 +448,7 @@ footer {
 
 .event-card-body {
     display: grid;
-    gap: var(--spacing-8);
+    gap: var(--spacing-12);
     padding: var(--spacing-16);
 
     /* Set a minimum height for the body area below the image. */
@@ -472,6 +473,26 @@ footer {
             font-weight: var(--font-weight-semibold);
             line-height: 1.25;
             text-transform: uppercase;
+
+            &.event-category-market {
+                background-color: var(--emerald-100);
+                color: var(--emerald-800);
+            }
+
+            &.event-category-workshop {
+                background-color: var(--orange-100);
+                color: var(--orange-800);
+            }
+
+            &.event-category-family {
+                background-color: var(--pink-100);
+                color: var(--pink-800);
+            }
+
+            &.event-category-sport {
+                background-color: var(--blue-100);
+                color: var(--blue-800);
+            }
         }
 
         >time {
