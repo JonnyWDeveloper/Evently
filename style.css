@@ -235,10 +235,17 @@ footer {
    Collapse empty columns and let the occupied columns share the space equally.
    The text and gallery sit side by side when they fit and stack when space is limited. */
     grid-template-columns: repeat(auto-fit, minmax(var(--column-min), 1fr));
-    gap: var(--spacing-32) var(--spacing-64);
     /* row-gap column-gap */
+    gap: var(--spacing-32) var(--spacing-64);
+    /* Align the text and gallery at the top. Otherwise, Grid can stretch
+   the shorter item to fill the row. */
     align-items: start;
     margin-block-end: var(--spacing-48);
+    /* The gallery needs the hero's width because it switches between two layouts.
+   This makes .hero the gallery's width container, so 100cqi equals
+   the hero's full content width. The photos switch to one row as soon
+   as the gallery moves below the text. */
+    container-type: inline-size;
 }
 
 .hero-copy {
@@ -299,19 +306,30 @@ footer {
 }
 
 .hero-images {
+    /* The text and gallery need 28rem each (56rem total), plus the gap,
+   to fit side by side. If the hero is narrower than that, the gallery
+   moves below the text and displays all three photos in one row. */
+    --single-row: max(0, sign(56rem + var(--spacing-64) - 100cqi));
+
+    /* Subtract one gap on desktop and two gaps in the single-row layout. */
+    --photo-width: calc(100% - var(--spacing-8) * (1 + var(--single-row)));
+
     display: grid;
-    /* Create two columns that share the width after the gap in a 3:2 ratio.
-   A zero minimum lets both columns shrink as needed. */
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    /* Create two rows that share the height equally after the gap.
-   A zero minimum lets both rows shrink as needed. */
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+
+    /* The camera column takes the remaining width in the single-row layout. */
+    grid-auto-columns: minmax(0, 1fr);
+
+    /* Desktop uses a 3:2 split. The single row uses 42%, 25%, and 33%. */
+    grid-template-columns:
+        minmax(0, calc(var(--photo-width) * (0.60 - 0.18 * var(--single-row)))) minmax(0, calc(var(--photo-width) * (0.40 - 0.15 * var(--single-row))));
+    grid-template-rows: repeat(calc(2 - var(--single-row)), minmax(0, 1fr));
+
     gap: var(--spacing-8);
     inline-size: 100%;
-    /* The three photos together measure about 564 × 450 px,
-   which is close to a 5:4 aspect ratio. */
-    aspect-ratio: 5 / 4;
 
+    /* Keep a 5:4 ratio on desktop and use a wider ratio for the single row. */
+    aspect-ratio: 1 / calc(0.8 - 0.39 * var(--single-row));
 }
 
 .hero-images>img {
@@ -321,9 +339,9 @@ footer {
     border-radius: var(--spacing-8);
 }
 
-/* Let the concert photo span both rows. */
+/* Span all gallery rows: two on desktop and one when stacked. */
 .hero-images>img:first-child {
-    grid-row: span 2;
+    grid-row: 1 / -1;
 }
 
 .search-event {
