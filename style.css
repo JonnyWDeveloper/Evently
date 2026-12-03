@@ -441,6 +441,8 @@ footer {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
+        /* If the heading wraps while the link is still beside it,
+   align the link with the heading's last line. */
         align-items: last baseline;
         gap: var(--spacing-8) var(--spacing-16);
         margin-block-end: var(--spacing-4);
@@ -670,6 +672,8 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     grid-column: breakout;
 }
 
+/* Let the section background span the page while keeping
+   its contents aligned with the main content column. */
 .content-grid>.full-width {
     grid-column: full-width;
 
