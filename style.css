@@ -2,11 +2,12 @@
     /* Fonts */
     --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
     --font-poppins: 'Poppins', system-ui, -apple-system, sans-serif;
-    --font-size-xs: 0.8125rem;
-    --font-size-sm: 0.875rem;
-    --font-size-md: 1rem;
-    --font-size-lg: 1.125rem;
-    --font-size-xl: 1.5rem;
+    --font-size-13: 0.8125rem;
+    --font-size-14: 0.875rem;
+    --font-size-16: 1rem;
+    --font-size-18: 1.125rem;
+    --font-size-22: 1.375rem;
+    --font-size-24: 1.5rem;
     --font-weight-medium: 550;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
@@ -44,15 +45,16 @@
     --blue-800: oklch(45% 0.20 260);
 
     /* Spacing */
-    --spacing: 0.25rem;
-    /* Base spacing unit 4px */
-    --spacing-2: 0.5rem;
-    --spacing-4: 1rem;
-    --spacing-6: 1.5rem;
-    --spacing-8: 2rem;
-    --spacing-12: 3rem;
-    --spacing-16: 4rem;
-    --spacing-300: 75rem;
+    /* Suffixes give the pixel value at a 16px root font size. */
+    --spacing-4: 0.25rem;
+    --spacing-8: 0.5rem;
+    --spacing-16: 1rem;
+    --spacing-24: 1.5rem;
+    --spacing-32: 2rem;
+    --spacing-48: 3rem;
+    --spacing-64: 4rem;
+    --spacing-1200: 75rem;
+    /* Viewport sizing */
     --visible-viewport-height: 100dvh;
 
 
@@ -148,7 +150,7 @@ footer {
 }
 
 .site-header {
-    margin-block-end: var(--spacing-16);
+    margin-block-end: var(--spacing-48);
 }
 
 .site-nav {
@@ -157,14 +159,23 @@ footer {
     justify-content: space-between;
     align-items: center;
     margin-inline: auto;
-    inline-size: min(100% - var(--spacing-12), var(--spacing-300));
-    margin-block-start: var(--spacing-4);
+    inline-size: min(100% - var(--spacing-48), var(--spacing-1200));
+    margin-block-start: var(--spacing-16);
+    row-gap: var(--spacing-16);
+
+    /*
+ * Use 4vw so each gap is about 25px at a 630px viewport. Across four
+ * gaps, that saves about 27px compared with 32px gaps, giving the menu
+ * more room beside the logo. At a 16px root font size, the gap stays
+ * between 16px and 32px.
+ */
+    column-gap: clamp(var(--spacing-16), 4vw, var(--spacing-32));
 
     .site-logo {
         display: flex;
         align-items: center;
-        gap: var(--spacing-2);
-        font-size: var(--font-size-xl);
+        gap: var(--spacing-8);
+        font-size: var(--font-size-24);
         font-weight: var(--font-weight-bold);
         letter-spacing: -0.04em;
         color: var(--navy-950);
@@ -176,7 +187,7 @@ footer {
     color: var(--gray-600);
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-8);
+    gap: var(--spacing-32);
 
     & a[aria-current="page"] {
         color: var(--purple-600);
@@ -186,7 +197,7 @@ footer {
 .site-nav-actions {
     display: flex;
     align-items: center;
-    gap: var(--spacing-4);
+    gap: var(--spacing-16);
 }
 
 .search-link {
@@ -197,13 +208,19 @@ footer {
 
 .signup-link {
     min-inline-size: 9.5rem;
-    padding: var(--spacing-2) var(--spacing-4);
-    border-radius: var(--spacing);
+    padding: var(--spacing-8) var(--spacing-16);
+    border-radius: var(--spacing-4);
     background-color: var(--purple-600);
     color: var(--white);
     font-weight: var(--font-weight-semibold);
     line-height: 1.375;
     text-align: center;
+}
+
+.signup-link,
+.search-event button[type="submit"] {
+    background-color: var(--purple-600);
+    color: var(--white);
 }
 
 .hero {
@@ -214,15 +231,15 @@ footer {
    Collapse empty columns and let the occupied columns share the space equally.
    The text and gallery sit side by side when they fit and stack when space is limited. */
     grid-template-columns: repeat(auto-fit, minmax(var(--column-min), 1fr));
-    gap: var(--spacing-8) var(--spacing-16);
+    gap: var(--spacing-32) var(--spacing-64);
     /* row-gap column-gap */
     align-items: start;
-    margin-block-end: var(--spacing-12);
+    margin-block-end: var(--spacing-48);
 }
 
 .hero-copy {
     &>h1 {
-        margin-block: var(--spacing-6);
+        margin-block: var(--spacing-24);
         font-size: clamp(2rem, 6vw, 4.5rem);
         font-weight: var(--font-weight-bold);
         line-height: 1;
@@ -230,7 +247,7 @@ footer {
 
     &>p:not(.eyebrow) {
         color: var(--gray-600);
-        font-size: var(--font-size-lg);
+        font-size: var(--font-size-18);
         line-height: 1.25;
     }
 }
@@ -238,17 +255,17 @@ footer {
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-4);
-    margin-block-start: var(--spacing-6);
+    gap: var(--spacing-16);
+    margin-block-start: var(--spacing-24);
 
     &>a {
         display: flex;
         align-items: center;
         justify-content: center;
         min-block-size: 2.375rem;
-        padding-inline: calc(var(--spacing-6) + var(--spacing));
+        padding-inline: calc(var(--spacing-24) + var(--spacing-4));
         border: 1px solid var(--purple-600);
-        border-radius: var(--spacing);
+        border-radius: var(--spacing-4);
         text-align: center;
     }
 
@@ -266,11 +283,11 @@ footer {
 
 .eyebrow {
     inline-size: fit-content;
-    padding: var(--spacing) calc(var(--spacing) * 3);
+    padding: var(--spacing-4) calc(var(--spacing-4) * 3);
     border-radius: 0.125rem;
     background-color: var(--purple-200);
     color: var(--purple-800);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-13);
     font-weight: var(--font-weight-bold);
     line-height: 1.25;
     letter-spacing: 0.02em;
@@ -285,7 +302,7 @@ footer {
     /* Create two rows that share the height equally after the gap.
    A zero minimum lets both rows shrink as needed. */
     grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-2);
+    gap: var(--spacing-8);
     inline-size: 100%;
     /* The three photos together measure about 564 × 450 px,
    which is close to a 5:4 aspect ratio. */
@@ -297,12 +314,81 @@ footer {
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    border-radius: var(--spacing-2);
+    border-radius: var(--spacing-8);
 }
 
 /* Let the concert photo span both rows. */
 .hero-images>img:first-child {
     grid-row: span 2;
+}
+
+.search-event {
+    --field-width: 12rem;
+    --button-width: 11.25rem;
+    --form-gap: var(--spacing-24);
+
+    background-color: var(--purple-100);
+    padding-block: var(--spacing-32);
+
+    &>form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: var(--form-gap);
+    }
+
+    &>h2 {
+        font-size: var(--font-size-22);
+        font-weight: var(--font-weight-bold);
+        margin-block-end: var(--spacing-24);
+    }
+
+    & .search-field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-8);
+        flex: 1 1 var(--field-width);
+        min-inline-size: 0;
+
+        &>label {
+            font-size: var(--font-size-14);
+            font-weight: var(--font-weight-medium);
+        }
+
+        &> :is(input, select) {
+            min-block-size: 2.375rem;
+            padding-inline: 0.75rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--spacing-4);
+            background-color: var(--white);
+            color: var(--gray-900);
+        }
+    }
+
+    & .search-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: var(--form-gap);
+        flex: 1 1 calc(var(--field-width) + var(--button-width) + var(--form-gap));
+        min-inline-size: 0;
+
+        &>.search-field {
+            /* Give the date field the space beside the button when they fit. */
+            flex-basis: max(var(--field-width),
+                    calc(100% - var(--button-width) - var(--form-gap)));
+        }
+
+        &>button[type="submit"] {
+            flex: 1 1 var(--button-width);
+            block-size: 2.375rem;
+            padding-inline: var(--spacing-16);
+            border: 0;
+            border-radius: var(--spacing-4);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+        }
+    }
 }
 
 .footer-column {
@@ -372,8 +458,8 @@ footer {
  */
     grid-template-columns: repeat(auto-fit,
             minmax(min(max(7rem, 17%), calc((100% - 1.5rem) / 2)), 1fr));
-    gap: var(--spacing-6);
-    padding-block: var(--spacing-16);
+    gap: var(--spacing-24);
+    padding-block: var(--spacing-64);
     overflow-wrap: anywhere;
 }
 
@@ -389,8 +475,8 @@ footer {
 }
 
 .footer-logo svg {
-    inline-size: var(--spacing-6);
-    block-size: var(--spacing-6);
+    inline-size: var(--spacing-24);
+    block-size: var(--spacing-24);
 }
 
 .footer-socials {
@@ -424,7 +510,7 @@ https://www.youtube.com/watch?v=c13gpBrnGEw
 https://www.youtube.com/watch?v=cf-J4ffMBfo
 */
 .content-grid {
-    --padding-inline: calc(var(--spacing) * 6);
+    --padding-inline: calc(var(--spacing-4) * 6);
     --content-max-width: 75rem;
     --breakout-max-width: 85rem;
 
