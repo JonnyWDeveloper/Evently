@@ -57,7 +57,7 @@
     <main class="content-grid">
 
         <section class="hero">
-            <div class="hero-copy">
+            <header class="hero-copy">
                 <p class="eyebrow">Upptäck. Upplev. Minns.</p>
                 <h1>Hitta lokala evenemang du kommer älska</h1>
 
@@ -68,7 +68,7 @@
                     <a href="#" class="explore-link">Utforska evenemang</a>
                     <a href="#" class="weekend-tips-link">Se helgens tips</a>
                 </div>
-            </div>
+            </header>
 
             <div class="hero-images">
                 <img src="images/hero-concert.webp" width="680" height="910"
@@ -111,7 +111,7 @@
         </section>
 
 
-        <a href="#">Se alla evenemang</a>
+
         <!-- heart icon -->
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -120,57 +120,85 @@
             </path>
         </svg>
 
-
+        <!-- Cards Section -->
         <section class="popular-events">
-            <h2>Populära evenemang</h2>
+            <header class="popular-events-header">
+                <h2>Populära evenemang</h2>
+                <a href="#">Se alla evenemang →</a>
+            </header>
 
             <article class="event-card">
-                <h3>Indie Night med Nova Sun</h3>
-                Konsert
-                24 maj
-                Pustervik, Göteborg
-
-            </article>
-            <article class="event-card">
-                <h3>Vårmarknad i Slottsskogen</h3>
-                Marknad
-                25 maj
-                Slottsskogen, Göteborg
-
-            </article>
-
-            <article class="event-card">
-                <h3>Keramikkurs för nybörjare</h3>
-                Workshop
-                27 maj
-                Studio Lera, Göteborg
-            </article>
-
-
-            <article class="event-card">
-                <h3>Barnteater: Den lilla sjöjungfrun</h3>
-                Familj
-                31 maj
-                Folkteatern, Göteborg
-
+                <img src="images/event-indie-night.webp" alt="">
+                <div class="event-card-body">
+                    <div class="event-card-meta">
+                        <span class="event-category event-category-concert">Konsert</span>
+                        <time datetime="05-24">24 maj</time>
+                    </div>
+                    <h3>Indie Night med Nova Sun</h3>
+                    <p>Pustervik, Göteborg</p>
+                </div>
             </article>
 
             <article class="event-card">
-                <h3>Morgonlöpning & frukost</h3>
-                Sport
-                1 juni
-                Slottsskogen, Göteborg
+                <img src="images/event-market.webp" alt="">
+                <div class="event-card-body">
+                    <div class="event-card-meta">
+                        <span class="event-category event-category-market">Marknad</span>
+                        <time datetime="05-25">25 maj</time>
+                    </div>
+                    <h3>Vårmarknad i Slottsskogen</h3>
+                    <p>Slottsskogen, Göteborg</p>
+                </div>
             </article>
 
             <article class="event-card">
-                <h3>Jazzkväll på Vasateatern</h3>
-                Konsert
-                3 juni
-                Vasateatern, Göteborg
+                <img src="images/event-ceramics.webp" alt="">
+                <div class="event-card-body">
+                    <div class="event-card-meta">
+                        <span class="event-category event-category-workshop">Workshop</span>
+                        <time datetime="05-27">27 maj</time>
+                    </div>
+                    <h3>Keramikkurs för nybörjare</h3>
+                    <p>Studio Lera, Göteborg</p>
+                </div>
+            </article>
 
+            <article class="event-card">
+                <img src="images/event-theatre.webp" alt="">
+                <div class="event-card-body">
+                    <div class="event-card-meta">
+                        <span class="event-category event-category-family">Familj</span>
+                        <time datetime="05-31">31 maj</time>
+                    </div>
+                    <h3>Barnteater: Den lilla sjöjungfrun</h3>
+                    <p>Folkteatern, Göteborg</p>
+                </div>
+            </article>
+
+            <article class="event-card">
+                <img src="images/event-running.webp" alt="">
+                <div class="event-card-body">
+                    <div class="event-card-meta">
+                        <span class="event-category event-category-sport">Sport</span>
+                        <time datetime="06-01">1 juni</time>
+                    </div>
+                    <h3>Morgonlöpning &amp; frukost</h3>
+                    <p>Slottsskogen, Göteborg</p>
+                </div>
+            </article>
+
+            <article class="event-card">
+                <img src="images/event-jazz.webp" alt="">
+                <div class="event-card-body">
+                    <div class="event-card-meta">
+                        <span class="event-category event-category-concert">Konsert</span>
+                        <time datetime="06-03">3 juni</time>
+                    </div>
+                    <h3>Jazzkväll på Vasateatern</h3>
+                    <p>Vasateatern, Göteborg</p>
+                </div>
             </article>
         </section>
-
 
 
         <section class="benefits">
@@ -250,31 +278,36 @@
                 <p>Evently samlar lokala evenemang så att du enkelt kan upptäcka, planera och
                     dela upplevelser som berikar din vardag.</p>
 
-                <div class="footer-socials">
+                <ul class="footer-socials">
                     <!-- instagram icon - Source: Feather Icons-->
-                    <a href="#"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                        </svg><span class="visually-hidden">Instagram</span></a>
+                    <li>
+                        <a href="#"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg><span class="visually-hidden">Instagram</span></a>
+                    </li>
 
                     <!-- facebook icon - Source: Feather Icons -->
-                    <a href="#"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                        </svg><span class="visually-hidden">Facebook</span></a>
+                    <li>
+                        <a href="#"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg><span class="visually-hidden">Facebook</span></a>
+                    </li>
 
                     <!-- x icon - Source: Simple Icons -->
+                    <li>
+                        <a href="#">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
 
-                    <a href="#">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path
-                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                        </svg>
-
-                        <span class="visually-hidden">X</span></a>
-                </div>
+                            <span class="visually-hidden">X</span></a>
+                    </li>
+                </ul>
             </section>
             <section class="footer-column">
                 <h2>UTFORSKA</h2>
