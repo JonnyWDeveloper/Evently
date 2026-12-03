@@ -307,12 +307,18 @@ footer {
 
 .hero-images {
     /* The text and gallery need 28rem each (56rem total), plus the gap,
-   to fit side by side. If the hero is narrower than that, the gallery
-   moves below the text and displays all three photos in one row. */
+       to fit side by side. If the hero is narrower than that, the gallery
+       moves below the text and displays all three photos in one row. */
     --single-row: max(0, sign(56rem + var(--spacing-64) - 100cqi));
+
+    /* Give all three photos equal widths when the hero is narrower than 32rem. */
+    --phone-layout: max(0, sign(32rem - 100cqi));
 
     /* Subtract one gap on desktop and two gaps in the single-row layout. */
     --photo-width: calc(100% - var(--spacing-8) * (1 + var(--single-row)));
+
+    --first-photo-share: calc(0.60 - 0.18 * var(--single-row));
+    --second-photo-share: calc(0.40 - 0.15 * var(--single-row));
 
     display: grid;
     grid-auto-flow: column;
@@ -320,16 +326,18 @@ footer {
     /* The camera column takes the remaining width in the single-row layout. */
     grid-auto-columns: minmax(0, 1fr);
 
-    /* Desktop uses a 3:2 split. The single row uses 42%, 25%, and 33%. */
+    /* Desktop uses a 3:2 split. Tablet uses 42%, 25%, and 33%.
+       On phones, each photo gets one third of the width after gaps. */
     grid-template-columns:
-        minmax(0, calc(var(--photo-width) * (0.60 - 0.18 * var(--single-row)))) minmax(0, calc(var(--photo-width) * (0.40 - 0.15 * var(--single-row))));
+        minmax(0, calc(var(--photo-width) * (var(--first-photo-share) * (1 - var(--phone-layout)) + var(--phone-layout) / 3))) minmax(0, calc(var(--photo-width) * (var(--second-photo-share) * (1 - var(--phone-layout)) + var(--phone-layout) / 3)));
     grid-template-rows: repeat(calc(2 - var(--single-row)), minmax(0, 1fr));
 
     gap: var(--spacing-8);
     inline-size: 100%;
 
-    /* Keep a 5:4 ratio on desktop and use a wider ratio for the single row. */
-    aspect-ratio: 1 / calc(0.8 - 0.39 * var(--single-row));
+    /* Keep a 5:4 gallery on desktop, use a wider row on tablet,
+   and make the three phone photos nearly (1:1) square. */
+    aspect-ratio: 1 / calc(0.8 - 0.39 * var(--single-row) - 0.09 * var(--phone-layout));
 }
 
 .hero-images>img {
@@ -339,7 +347,8 @@ footer {
     border-radius: var(--spacing-8);
 }
 
-/* Span all gallery rows: two on desktop and one when stacked. */
+/* The first photo spans both rows on desktop.
+   On tablet and phone, the gallery has only one row. */
 .hero-images>img:first-child {
     grid-row: 1 / -1;
 }
@@ -464,6 +473,15 @@ footer {
             }
         }
     }
+}
+
+.event-card {
+    overflow: hidden;
+    border: 1px solid var(--indigo-100);
+    border-radius: var(--spacing-8);
+    background-color: var(--white);
+    /* Mix --navy-950 with transparent for a navy shadow at 5% opacity. */
+    box-shadow: 0 4px 12px color-mix(in oklch, var(--navy-950) 5%, transparent);
 }
 
 .event-card-body {
