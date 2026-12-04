@@ -476,12 +476,100 @@ footer {
 }
 
 .event-card {
+    position: relative;
     overflow: hidden;
     border: 1px solid var(--indigo-100);
     border-radius: var(--spacing-8);
     background-color: var(--white);
     /* Mix --navy-950 with transparent for a navy shadow at 5% opacity. */
     box-shadow: 0 4px 12px color-mix(in oklch, var(--navy-950) 5%, transparent);
+
+    &>.event-card-heart {
+        position: absolute;
+        inset-block-start: var(--spacing-16);
+        inset-inline-end: var(--spacing-16);
+        display: grid;
+        place-items: center;
+        padding: var(--spacing-8);
+        border: 0;
+        background-color: transparent;
+        color: var(--white);
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid var(--white);
+            outline-offset: 2px;
+            background-color: var(--navy-950);
+        }
+    }
+
+    .event-card-body {
+        display: grid;
+        gap: var(--spacing-12);
+        padding: var(--spacing-16);
+
+        /* Set a minimum height for the body area below the image. */
+        min-block-size: 8rem;
+
+        /* Keep the rows together at the top and leave any extra space below them. */
+        align-content: start;
+
+        >.event-card-meta {
+            /* Keep the category and date on opposite sides of the row. */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--spacing-8);
+
+            >.event-category {
+                padding: var(--spacing-4) var(--spacing-8);
+                background-color: var(--purple-200);
+                color: var(--purple-800);
+                font-size: var(--font-size-12);
+                border-radius: 0.125rem;
+                font-weight: var(--font-weight-semibold);
+                line-height: 1.25;
+                text-transform: uppercase;
+
+                &.event-category-market {
+                    background-color: var(--emerald-100);
+                    color: var(--emerald-800);
+                }
+
+                &.event-category-workshop {
+                    background-color: var(--orange-100);
+                    color: var(--orange-800);
+                }
+
+                &.event-category-family {
+                    background-color: var(--pink-100);
+                    color: var(--pink-800);
+                }
+
+                &.event-category-sport {
+                    background-color: var(--blue-100);
+                    color: var(--blue-800);
+                }
+            }
+
+            >time {
+                font-size: var(--font-size-14);
+                color: var(--gray-600);
+            }
+        }
+
+        >h3 {
+            font-family: var(--font-inter);
+            font-size: var(--font-size-18);
+            font-weight: var(--font-weight-bold);
+        }
+
+        >p {
+            font-size: var(--font-size-14);
+            color: var(--gray-600);
+        }
+    }
+
 }
 
 .event-card-body {
