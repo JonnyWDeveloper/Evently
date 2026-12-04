@@ -157,7 +157,16 @@ footer {
     margin-block-end: var(--spacing-48);
 }
 
+@property --compact-nav {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+}
+
 .site-nav {
+    /* Keep the tablet header compact and show desktop navigation from 53rem. */
+    --compact-nav: max(0, sign(53rem - 100vw));
+
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -167,13 +176,8 @@ footer {
     margin-block-start: var(--spacing-16);
     row-gap: var(--spacing-16);
 
-    /*
- * Use 4vw so each gap is about 25px at a 630px viewport. Across four
- * gaps, that saves about 27px compared with 32px gaps, giving the menu
- * more room beside the logo. At a 16px root font size, the gap stays
- * between 16px and 32px.
- */
-    column-gap: clamp(var(--spacing-16), 4vw, var(--spacing-32));
+    /* Keep the logo, links, and actions on one row at the 53rem breakpoint. */
+    column-gap: clamp(var(--spacing-16), 2.5vw, var(--spacing-32));
 
     .site-logo {
         display: flex;
@@ -190,8 +194,9 @@ footer {
     font-weight: var(--font-weight-medium);
     color: var(--gray-600);
     display: flex;
+    display: if(style(--compact-nav: 1): none; else: flex);
     flex-wrap: wrap;
-    gap: var(--spacing-32);
+    gap: clamp(var(--spacing-16), 3vw, var(--spacing-32));
 
     & a[aria-current="page"] {
         color: var(--purple-600);
@@ -202,6 +207,12 @@ footer {
     display: flex;
     align-items: center;
     gap: var(--spacing-16);
+
+    & > .menu-icon {
+        display: none;
+        display: if(style(--compact-nav: 1): block; else: none);
+        color: var(--purple-600);
+    }
 }
 
 .search-link {
@@ -211,6 +222,7 @@ footer {
 }
 
 .signup-link {
+    display: if(style(--compact-nav: 1): none; else: block);
     min-inline-size: 9.5rem;
     padding: var(--spacing-8) var(--spacing-16);
     border-radius: var(--spacing-4);
