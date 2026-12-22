@@ -1,14 +1,7 @@
 # HTML/CSS
 
 Uppgiften är att göra en sida, som vi kallar  Evently, enligt nedanstående. Utgå från bilder, text och kod-stycken som finns i repot.
-
-## Inlämning
-* Code review är efter lunch fredagen den 4/12.
-* Senaste tiden för inlämning är kl. 12.00 fredagen den 4/12. Det som kommer efter det bedömmer vi inte om det inte finns rimliga skäl.
-* Ni lämnar in genom att ni skriver in en länk till ert Github-repo i ett formulär ni kommer få. OBS: Glöm ej att göra repot publikt!
-* När ni lämnat in bedömmer vi koden i det skick den är vid deadline, commits efter detta kommer ignoreras.
-* Var beredd på att förklara er kod muntligt, så se till att ni förstår vad ni gör om ni rådfrågar andra/AI.
-  
+ 
 ## Krav
 * Ladda ner repot och använd som grund.
 * Kom ihåg att koppla det till er egen github-repo.
